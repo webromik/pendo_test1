@@ -4,7 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pendo Test App</title>
-  <!-- Novus inserts the Pendo Web SDK snippet here via its install pull request -->
+  <script>
+(function(apiKey){
+    (function(p,e,n,d,o){var v,w,x,y,z;o=p[d]=p[d]||{};o._q=o._q||[];
+    v=['initialize','identify','updateOptions','pageLoad','track', 'trackAgent'];for(w=0,x=v.length;w<x;++w)(function(m){
+    o[m]=o[m]||function(){o._q[m===v[0]?'unshift':'push']([m].concat([].slice.call(arguments,0)));};})(v[w]);
+    y=e.createElement(n);y.async=!0;y.src='https://cdn.pendo.io/agent/static/'+apiKey+'/pendo.js';
+    z=e.getElementsByTagName(n)[0];z.parentNode.insertBefore(y,z);})(window,document,'script','pendo');
+})('0ac53d43-a89b-4842-bba3-75f6b4baaf61');
+</script>
+  <script>
+    // Boot Novus once with an anonymous visitor. The SDK reuses a previous
+    // visitor from cookies or localStorage when one is available.
+    pendo.initialize({
+      visitor: {
+        id: ''
+      }
+    });
+  </script>
   <style>
   body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1f2328; }
   header { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: #fff; border-bottom: 1px solid #e3e6ea; }
